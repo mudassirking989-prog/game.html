@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Love Teddy Game</title>
+
+<style>
+body {
+    margin: 0;
+    font-family: 'Comic Sans MS', Arial, sans-serif;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: linear-gradient(135deg, #ff758c, #ff7eb3, #ffc3a0);
+    background-size: 400% 400%;
+    animation: gradientMove 10s ease infinite;
+    text-align: center;
+    overflow: hidden;
+}
+
+@keyframes gradientMove {
+    0% {background-position: 0% 50%;}
+    50% {background-position: 100% 50%;}
+    100% {background-position: 0% 50%;}
+}
+
+.container {
+    background: rgba(255,255,255,0.9);
+    padding: 40px;
+    border-radius: 20px;
+    width: 90%;
+    max-width: 500px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+}
+
+img {
+    width: 200px;
+    animation: bounce 2s infinite;
+}
+
+@keyframes bounce {
+    0%,100% { transform: translateY(0); }
+    50% { transform: translateY(-10px); }
+}
+
+h2 {
+    color: #d63384;
+}
+
+button {
+    padding: 15px 25px;
+    font-size: 1.1rem;
+    border-radius: 40px;
+    border: none;
+    margin: 10px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.red-btn {
+    background-color: #ff4757;
+    color: white;
+    font-weight: bold;
+}
+
+.red-btn:hover {
+    background-color: #ff6b81;
+    transform: scale(1.05);
+}
+
+.simple-btn {
+    background: white;
+    border: 2px solid #ccc;
+}
+
+.page {
+    display: none;
+}
+
+.active {
+    display: block;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<!-- PAGE 1 -->
+<div id="page1" class="page active">
+    <img src="https://media.giphy.com/media/ROF8OQvDmxytW/giphy.gif">
+    <h2>Please talk to me, I'm feeling sad 🥺</h2>
+    <button class="simple-btn" onclick="goToPage2()">No</button>
+    <button class="red-btn" onclick="goToPage3()">Ok</button>
+</div>
+
+<!-- PAGE 2 -->
+<div id="page2" class="page">
+    <img src="https://media.giphy.com/media/MDJ9IbxxvDUQM/giphy.gif">
+    <h2>Please baby I'm sorry, talk to me. I'm sad. I love you 💔</h2>
+    <button id="growBtn" class="red-btn" onclick="goToPage3()">Oky let's talk baby ❤️</button>
+    <button class="simple-btn" onclick="enlargeButton()">Go Away</button>
+</div>
+
+<!-- PAGE 3 (FINAL) -->
+<div id="page3" class="page">
+    <img src="https://media.giphy.com/media/l0HlBO7eyXzSZkJri/giphy.gif">
+    <h2>I knew you can't live without me 😘 I love you so much baby, I'm sorry ❤️</h2>
+</div>
+
+</div>
+
+<script>
+let scale = 1;
+
+function goToPage2() {
+    document.getElementById("page1").classList.remove("active");
+    document.getElementById("page2").classList.add("active");
+}
+
+function goToPage3() {
+    document.querySelectorAll(".page").forEach(p => p.classList.remove("active"));
+    document.getElementById("page3").classList.add("active");
+}
+
+function enlargeButton() {
+    scale += 0.3;
+    const btn = document.getElementById("growBtn");
+    btn.style.transform = "scale(" + scale + ")";
+}
+</script>
+
+</body>
+</html>
